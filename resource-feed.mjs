@@ -46,7 +46,7 @@ export async function loadResources(doc=document,fetcher=fetch) {
     for(const section of sections) {
       const container=section.querySelector('[data-vgm-resource-items]');
       if(!container)continue;
-      const rows=safeResources(payload,section.dataset.vgmCategory??'');
+      const rows=safeResources(payload,section.dataset.vgmCategory??'').filter(row=>row.category!==section.dataset.vgmExcludeCategory);
       renderResources(container,rows,doc);
       section.hidden=rows.length===0;
     }
