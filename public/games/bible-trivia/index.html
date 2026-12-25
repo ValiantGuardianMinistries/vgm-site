@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122b35">
+<meta name="description" content="Play the Valiant Guardian Kids Bible Trivia game. Choose a topic, answer questions, and learn from Scripture.">
+<title>Bible Trivia | Valiant Guardian Kids</title>
+<link rel="canonical" href="https://kids.valiantguardianministries.org/games/bible-trivia/">
+<link rel="stylesheet" href="game.css">
+<script src="questions.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<header class="header"><a class="brand" href="https://kids.valiantguardianministries.org/"><span class="shield" aria-hidden="true">V</span><span>VALIANT GUARDIAN<span class="brand-kids">KIDS</span></span></a><a class="back-link" href="/games">Back to Games</a></header>
+<main class="shell">
+  <section id="setup" class="screen">
+    <div class="hero"><p class="eyebrow">The Training Ground</p><h1>Bible Trivia</h1><p>How well do you know the Bible? Choose your challenge and put your knowledge to the test.</p></div>
+    <div class="panel setup-panel">
+      <fieldset><legend>Choose your level</legend>
+        <div class="mode-grid">
+          <label class="mode"><input name="level" type="radio" value="family" checked><span class="mode-icon" aria-hidden="true">✦</span><span><strong>Adventurer</strong><small>Core Bible questions · family friendly</small></span></label>
+          <label class="mode"><input name="level" type="radio" value="advanced"><span class="mode-icon" aria-hidden="true">◆</span><span><strong>Scholar</strong><small>Full question bank · recommended ages 12+</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Choose a topic</legend><div class="category-grid" id="categories"></div></fieldset>
+      <div class="setup-bottom"><label for="roundLength">Questions per round</label><select id="roundLength"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">All available questions</option></select></div>
+      <p class="round-info" id="roundInfo" aria-live="polite"></p><button class="primary start" id="startBtn" type="button">Start adventure <span aria-hidden="true">→</span></button>
+      <p class="privacy">No account needed. Your score stays in this round.</p>
+    </div>
+  </section>
+  <section id="play" class="screen" hidden>
+    <div class="game-top"><button class="subtle" id="quitBtn" type="button">← End round</button><span id="topicLabel" class="topic"></span></div>
+    <div class="stats"><div><span class="stat-label">Question</span><strong id="position">1 / 10</strong></div><div><span class="stat-label">Score</span><strong id="score">0</strong></div><div><span class="stat-label">Streak</span><strong id="streak">0</strong></div></div>
+    <progress id="progress" max="10" value="0" aria-label="Round progress"></progress>
+    <div class="panel question-panel">
+      <p class="eyebrow" id="questionCategory"></p><h2 id="question" tabindex="-1"></h2>
+      <div id="choices" class="choices" aria-label="Answer choices"></div>
+      <div id="feedback" class="feedback" aria-live="polite" hidden><strong id="feedbackTitle"></strong><p id="feedbackReference"></p></div>
+      <button id="nextBtn" class="primary next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="results" class="screen" hidden>
+    <div class="panel result-panel">
+      <div class="result-medal" aria-hidden="true">✦</div><p class="eyebrow">Round complete</p><h1 id="resultHeading">Well done!</h1><p class="result-score" id="resultScore"></p><p id="resultMessage"></p>
+      <div class="result-stats"><div><small>Correct</small><strong id="resultCorrect"></strong></div><div><small>Best streak</small><strong id="resultStreak"></strong></div></div>
+      <div class="result-actions"><button class="primary" id="retryBtn">Review missed questions</button><button class="secondary" id="againBtn">Play another round</button></div>
+      <details id="reviewDetails"><summary>Review answer explanations</summary><div id="reviewList"></div></details>
+    </div>
+  </section>
+  <noscript><div class="panel">This game requires JavaScript. Please enable it to play.</div></noscript>
+</main>
+<footer>Valiant Guardian Kids · Bible Trivia <span id="bankCount"></span></footer>
+</body>
+</html>
