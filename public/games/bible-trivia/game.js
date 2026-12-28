@@ -16,7 +16,7 @@ function renderCategories(){
  for(const b of el('categories').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.firstChild.textContent===category));
 }
 function roundInfo(){const count=eligible().length;const len=el('roundLength').value;const n=len==='all'?count:Math.min(count,Number(len));el('roundInfo').textContent=count? n+' questions this round · '+count+' available in this topic':'No questions available.';el('startBtn').disabled=!n}
-function start(list){if(!list.length)return;round=shuffle(list);index=0;points=0;streak=0;best=0;answered=false;history=[];show('play');renderQuestion()}
+function start(list){if(!list.length)return;window.vgkUsage?.('game-start','bible-trivia');round=shuffle(list);index=0;points=0;streak=0;best=0;answered=false;history=[];show('play');renderQuestion()}
 function newRound(){const list=shuffle(eligible());const n=el('roundLength').value;start(n==='all'?list:list.slice(0,Number(n)))}
 function renderQuestion(){
  const q=round[index];if(!q){finish();return}
@@ -32,7 +32,7 @@ function answer(value){
  el('feedbackReference').textContent=q.reference;el('feedback').hidden=false;el('nextBtn').textContent=(index===round.length-1?'See results':'Next question')+' →';el('nextBtn').hidden=false;el('nextBtn').focus({preventScroll:true});
 }
 function finish(){
- show('results');const total=history.length;const pct=total?Math.round(points/total*100):0;el('resultHeading').textContent=pct===100?'Outstanding!':pct>=70?'Well done!':'Keep growing!';el('resultScore').textContent=points+' / '+total+' correct';el('resultMessage').textContent=pct===100?'A perfect round!':pct>=70?'Great work exploring Scripture.':'Every question is a chance to learn something new.';el('resultCorrect').textContent=pct+'%';el('resultStreak').textContent=best;el('retryBtn').hidden=history.every(x=>x.correct);el('reviewDetails').open=false;const list=el('reviewList');list.replaceChildren();
+ window.vgkUsage?.('game-complete','bible-trivia');show('results');const total=history.length;const pct=total?Math.round(points/total*100):0;el('resultHeading').textContent=pct===100?'Outstanding!':pct>=70?'Well done!':'Keep growing!';el('resultScore').textContent=points+' / '+total+' correct';el('resultMessage').textContent=pct===100?'A perfect round!':pct>=70?'Great work exploring Scripture.':'Every question is a chance to learn something new.';el('resultCorrect').textContent=pct+'%';el('resultStreak').textContent=best;el('retryBtn').hidden=history.every(x=>x.correct);el('reviewDetails').open=false;const list=el('reviewList');list.replaceChildren();
  history.forEach((item,i)=>{const box=document.createElement('div');box.className='review-item';let q=document.createElement('strong');q.textContent=(i+1)+'. '+item.question.question;let a=document.createElement('p');a.className=item.correct?'correct-text':'wrong-text';a.textContent=(item.correct?'Correct: ':'Your answer: ')+item.selected;box.append(q,a);if(!item.correct){let c=document.createElement('p');c.className='correct-text';c.textContent='Correct answer: '+item.question.answer;box.append(c)}let ref=document.createElement('p');ref.textContent=item.question.reference;box.append(ref);list.append(box)})
 }
 function setup(){show('setup');renderCategories();roundInfo()}
