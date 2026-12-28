@@ -120,3 +120,40 @@ document.addEventListener("DOMContentLoaded", function () {
   initForgeAccordion();
   initVgmVideoCards();
 });
+
+/* Anonymous VGM activity totals; no identifiers, query strings or referrer URLs. */
+(function(){
+ if(!['valiantguardianministries.org','www.valiantguardianministries.org'].includes(location.hostname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+ const endpoint='https://discipleship.valiantguardianministries.org/api/vgm-usage';
+ const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,96);
+ const pathKey=u=>slug(u.pathname.replace(/\.(html?|pdf|docx?|xlsx?|zip|png|webp|jpe?g)$/i,''))||'home';
+ const send=(event,key)=>{if(!key)return;void fetch(endpoint,{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({event,key})}).catch(()=>{});};
+ function source(){
+  if(!document.referrer)return 'direct';
+  try{const h=new URL(document.referrer).hostname;if(h===location.hostname)return null;
+   if(h.endsWith('valiantguardianministries.org'))return 'ministry';
+   if(/(^|\.)(google|bing|duckduckgo|yahoo)\./i.test(h))return 'search';
+   if(/(^|\.)(facebook|instagram|youtube|tiktok|twitter|x)\.com$/i.test(h))return 'social';
+  }catch{}return 'other';
+ }
+ const page=pathKey(new URL(location.href));if(/^(admin|api|account|sign-in|privacy)(-|$)/.test(page))return;
+ send('page',page);const entry=source();if(entry)send('entry',entry);
+ document.addEventListener('click',event=>{
+  if(!event.isTrusted||!(event.target instanceof Element))return;
+  const watch=event.target.closest('.vgm-watch-btn');
+  if(watch){if(watch.getAttribute('aria-expanded')!=='true')send('video-start','video:'+slug(watch.getAttribute('data-video-title')||watch.getAttribute('data-video-id')));return;}
+  const link=event.target.closest('a[href]');if(!link)return;
+  let u;try{u=new URL(link.href)}catch{return}if(!['https:','http:'].includes(u.protocol))return;
+  if(u.hostname==='discipleship.valiantguardianministries.org')send('outbound','discipleship');
+  if(u.hostname==='kids.valiantguardianministries.org')send('outbound','kids');
+  if(u.pathname.match(/^\/offering(?:\.html)?\/?$/))send('outbound','giving');
+  if(u.pathname.match(/^\/contact(?:\.html)?\/?$/))send('outbound','contact');
+  if(u.hostname.includes('myshopify.com'))send('outbound','shop');
+  const id=link.dataset.vgmResourceId;
+  if(id&&/^[a-f0-9-]{36}$/.test(id)){send('resource','forge:'+id);return;}
+  const local=['valiantguardianministries.org','www.valiantguardianministries.org'].includes(u.hostname);
+  if(local&&/\.(pdf|docx?|xlsx?|zip|png|webp|jpe?g)$/i.test(u.pathname)){send('download','file:'+pathKey(u));return;}
+  if(local&&u.pathname.startsWith('/resources/')){send('resource','resource:'+pathKey(u).replace(/^resources-/,''));return;}
+  if(link.matches('.room-link,.sub-tile')&&link.querySelector('h3'))send('resource','link:'+slug(link.querySelector('h3').textContent));
+ },true);
+})();
