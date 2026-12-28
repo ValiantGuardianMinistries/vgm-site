@@ -9,6 +9,8 @@ export const dynamic='force-dynamic';
 const games=[
   {name:'Cube Chess',category:'Strategy',description:'Play chess on all six sides of a cube. Challenge the computer or play with friends on the same device.',href:'/games/cube-chess.html',icon:'♞',theme:'chess'},
   {name:'Bible Trivia',category:'Bible knowledge',description:'Choose a topic, answer multiple-choice questions, and see how much you know about Scripture.',href:'/games/bible-trivia/',icon:'📖',theme:'trivia'},
+  {name:'Code Breaker & Cipher Lab',category:'Cryptography',description:'Decode Bible verses, solve symbol puzzles, and create secret messages with 24 cipher methods.',href:'/games/code-breaker/',icon:'🔐',theme:'chess'},
+  {name:'Guardian Armory',category:'Preparedness · Older kids · Parent nearby',description:'Build a loadout, manage supply weight and space, and practice resource decisions in realistic and fictional scenarios.',href:'/games/guardian-armory/',icon:'🎒',theme:'trivia'},
 ] as const;
 
 export default async function GamesPage(){
