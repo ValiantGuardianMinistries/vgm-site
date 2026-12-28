@@ -17,6 +17,7 @@ export function renderResources(container,resources,doc=container.ownerDocument)
     const link=doc.createElement('a');
     link.className='room-link';
     link.href=row.url;
+    if(link.dataset&&typeof row.id==='string'&&/^[a-f0-9-]{36}$/.test(row.id))link.dataset.vgmResourceId=row.id;
     link.target='_blank';
     link.rel='noopener noreferrer';
     const title=doc.createElement('h3');
