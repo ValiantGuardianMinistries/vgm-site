@@ -154,6 +154,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const local=['valiantguardianministries.org','www.valiantguardianministries.org'].includes(u.hostname);
   if(local&&/\.(pdf|docx?|xlsx?|zip|png|webp|jpe?g)$/i.test(u.pathname)){send('download','file:'+pathKey(u));return;}
   if(local&&u.pathname.startsWith('/resources/')){send('resource','resource:'+pathKey(u).replace(/^resources-/,''));return;}
-  if(link.matches('.room-link,.sub-tile')&&link.querySelector('h3'))send('resource','link:'+slug(link.querySelector('h3').textContent));
+  if(link.matches('.room-link,.sub-tile,.forge-trigger')&&link.querySelector('h3'))send('resource','link:'+slug(link.querySelector('h3').textContent));
  },true);
 })();
